@@ -2464,11 +2464,11 @@ body{ background:var(--paper); background-attachment:scroll; }
 :root[data-theme="dark"] body{ background:var(--paper); background-attachment:scroll; }
 
 /* 漂う装飾・にじみ・回転をとめる */
-.hero-aurora, .hero-glow, .leaf-fall, .scroll-cue, .quote-band .orb, .sea-band{ display:none !important; }
+/* トップのヒーロー（にじみ・光・葉・図の動き）は元のまま残す */
+.quote-band .orb, .sea-band{ display:none !important; }
 .page-head-band::before, .page-head-band::after{ display:none !important; }
 .page-head-band{ background:var(--paper-raise); }
-.float-slow, .float-fast, .orbit-spin, .orbit-spin-r, .hub-pulse, .hub-node{ animation:none !important; }
-.hero-tilt{ transform:none !important; }
+.quote-band .float-slow, .quote-band .float-fast{ animation:none !important; }
 .tilt-card{ transform:none !important; }
 #scrollProgress{ background:var(--olive); }
 
@@ -2492,7 +2492,6 @@ nav.links a:last-child:hover{ transform:none !important; }
 /* 見出しのサイズを一段落ち着かせる */
 .section-head h2{ font-size:clamp(1.35rem,2.6vw,1.85rem); }
 .section-head{ margin-bottom:clamp(24px,3.4vw,38px); }
-.hero-sub{ color:var(--ink); font-weight:600; }
 
 /* ホーム：入口カードは番号の透かしとアイコンの色分けをやめ、簡素なリンク一覧に */
 .gate::after{ content:none !important; }
@@ -2520,4 +2519,28 @@ nav.links a:last-child:hover{ transform:none !important; }
 /* スクロールでヒーロー・見出し帯が薄くなる／沈む動きをとめる。舞い落ちる葉も消す */
 html:not(.no-js) .hero-grid{ opacity:1 !important; transform:none !important; will-change:auto; }
 html:not(.no-js) .page-head-band .ph-inner{ opacity:1 !important; transform:none !important; }
-.petals{ display:none !important; }
+.quote-band .petals, .page-head-band .petals{ display:none !important; }
+
+/* ---- スクロール量を減らす：余白を詰め、中くらいの画面幅でも横並びを保つ ---- */
+section{ padding:clamp(40px,5vw,72px) 0; }
+.section-head p{ margin-top:10px; }
+.page-head-band{ padding-top:clamp(40px,5vw,64px); padding-bottom:clamp(28px,3.5vw,42px); }
+.pager{ margin-top:clamp(24px,3vw,36px); }
+
+@media (min-width:761px) and (max-width:1080px){
+  .pbl-explorer{ grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr); }
+  .pbl-map-wrap{ max-width:none; margin:0; }
+  .pbl-map-col{ position:sticky; top:96px; }
+  .hero-grid{ grid-template-columns:1.25fr .75fr; }
+  .steps3{ grid-template-columns:1fr auto 1fr auto 1fr; }
+  .step3-arrow{ padding:0 6px; transform:none; }
+  .triad, .chg3, .prac, .media3, .gate-grid{ grid-template-columns:repeat(3,1fr); }
+  .issue-wrap{ grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); }
+  .two-col{ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+  .meet2{ grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); }
+  .access-wrap{ grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr); }
+  .fn-orbit{ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+  .flow3{ grid-template-columns:repeat(3,1fr); }
+  .fn-grid.four{ grid-template-columns:repeat(4,1fr); }
+  .step3, .tri, .gate{ padding-left:18px; padding-right:18px; }
+}
