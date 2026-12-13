@@ -2558,3 +2558,9 @@ section{ padding:clamp(40px,5vw,72px) 0; }
   .brand-text small{ display:none; }
   nav.links{ gap:10px; font-size:.72rem; }
 }
+
+/* ---- スマホのメニュー：画面より長いときはメニューの中だけスクロールできるように ---- */
+@media (max-width:860px){
+  nav.links{ max-height:calc(100vh - 72px); max-height:calc(100dvh - 72px); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+  nav.links a{ padding:9px 0; }
+}
