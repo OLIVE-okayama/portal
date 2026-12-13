@@ -2544,3 +2544,17 @@ section{ padding:clamp(40px,5vw,72px) 0; }
   .fn-grid.four{ grid-template-columns:repeat(4,1fr); }
   .step3, .tri, .gate{ padding-left:18px; padding-right:18px; }
 }
+
+/* ---- ヘッダーのメニュー：画面拡大時（Edgeの拡大表示など）でも横並びで出す。三本線にするのは幅860px以下だけ ---- */
+@media (min-width:861px) and (max-width:1180px){
+  nav.links, nav.links.open{ display:flex; position:static; flex-direction:row; align-items:center; gap:12px; background:none; border:0; padding:0; box-shadow:none; font-size:.76rem; }
+  nav.links a{ padding:4px 0; border-bottom:0; }
+  nav.links a::after{ display:block; }
+  nav.links a:last-child{ align-self:center; margin-top:0; padding:7px 12px; }
+  nav.links a:last-child::after{ display:none; }
+  .nav-toggle-btn{ display:none; }
+}
+@media (min-width:861px) and (max-width:1000px){
+  .brand-text small{ display:none; }
+  nav.links{ gap:10px; font-size:.72rem; }
+}
