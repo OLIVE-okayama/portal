@@ -2442,37 +2442,63 @@ section{ padding:clamp(52px,6.6vw,88px) 0; }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hm-chip[aria-pressed="true"], :root:not([data-theme="light"]) .hm-chip[aria-pressed="true"] .ico, :root:not([data-theme="light"]) .hm-chip[aria-pressed="true"] .n{ color:#071a24; } }
 :root[data-theme="dark"] .hm-chip[aria-pressed="true"], :root[data-theme="dark"] .hm-chip[aria-pressed="true"] .ico, :root[data-theme="dark"] .hm-chip[aria-pressed="true"] .n{ color:#071a24; }
 
-/* ===== V24. 2026.12 落ち着いた見た目に整える（洗練版）
-   ・角丸と影を控えめに／カードが浮き上がる動きをやめる
-   ・背景のにじみ・漂う装飾・回転する図をとめる
-   ・英字の小見出しを日本語に寄せ、字間を詰める
+/* ===== V24. 2026.12 デザイン調整（色合いはそのまま）
+   ・装飾を減らし、余白と文字の大きさで見せる
+   ・トップは瀬戸内の写真を薄く敷く（hero-setouchi.jpg）
    ここから下を消せば、元の見た目に戻ります。
    ===================================================================== */
-:root{
-  --r-xs:4px; --r-sm:6px; --r-md:8px; --r-lg:10px;
-  --e1:0 0 0 rgba(0,0,0,0); --e2:0 1px 2px rgba(14,67,114,.06); --e3:0 2px 6px rgba(14,67,114,.08);
-  --shadow:0 1px 2px rgba(14,67,114,.06);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --e1:0 0 0 rgba(0,0,0,0); --e2:0 1px 2px rgba(0,0,0,.3); --e3:0 2px 6px rgba(0,0,0,.35); --shadow:0 1px 2px rgba(0,0,0,.3); }
-}
-:root[data-theme="dark"]{ --e1:0 0 0 rgba(0,0,0,0); --e2:0 1px 2px rgba(0,0,0,.3); --e3:0 2px 6px rgba(0,0,0,.35); --shadow:0 1px 2px rgba(0,0,0,.3); }
+:root{ --r-sm:12px; --r-md:16px; --r-lg:22px; }
 
-/* 背景はフラットに */
-body{ background:var(--paper); background-attachment:scroll; }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) body{ background:var(--paper); background-attachment:scroll; } }
-:root[data-theme="dark"] body{ background:var(--paper); background-attachment:scroll; }
-
-/* 漂う装飾・にじみ・回転をとめる */
-/* トップのヒーロー（にじみ・光・葉・図の動き）は元のまま残す */
-.quote-band .orb, .sea-band{ display:none !important; }
-.page-head-band::before, .page-head-band::after{ display:none !important; }
-.page-head-band{ background:var(--paper-raise); }
-.quote-band .float-slow, .quote-band .float-fast{ animation:none !important; }
+.sea-band{ display:none !important; }
 .tilt-card{ transform:none !important; }
-#scrollProgress{ background:var(--olive); }
 
-/* カードが浮き上がる動きをやめ、線の色だけ変える */
+/* 小見出し・見出し */
+.eyebrow{ font-size:.76rem; letter-spacing:.18em; font-weight:700; }
+.section-head{ max-width:none; margin-bottom:clamp(24px,3.2vw,38px); }
+.section-head h2{ font-size:clamp(1.5rem,2.8vw,2.1rem); font-weight:700; line-height:1.5; letter-spacing:.02em; max-width:26em; }
+.section-head p{ font-size:1rem; line-height:1.95; max-width:740px; }
+.page-head-band h1{ font-size:clamp(1.9rem,4vw,2.9rem); font-weight:700; line-height:1.35; letter-spacing:.02em; }
+.ph-lede{ max-width:720px; }
+
+/* ---- トップのヒーロー：写真を薄く敷き、文字だけを左に置く ---- */
+.hero{
+  min-height:min(86vh,760px); display:flex; align-items:center; position:relative; overflow:hidden;
+  background:var(--paper) url("hero-setouchi.jpg") center 40% / cover no-repeat;
+}
+.hero::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--paper) 94%, transparent) 0%, color-mix(in srgb, var(--paper) 86%, transparent) 46%, color-mix(in srgb, var(--paper) 48%, transparent) 100%),
+    linear-gradient(180deg, transparent 70%, var(--paper) 100%);
+}
+.hero-aurora, .hero-glow, .hero .leaf-fall, .hero-net, .hero .scroll-cue, .hero-tilt{ display:none !important; }
+.hero > .wrap{ width:100%; position:relative; z-index:2; }
+.hero-grid{ display:block !important; }
+.hero-grid > .page-enter{ max-width:680px; }
+.hero .eyebrow{ color:var(--olive-deep); letter-spacing:.14em; font-size:.7rem; margin-bottom:18px; }
+.hero-title{ font-weight:700; font-size:clamp(1.9rem,4.2vw,3.2rem); line-height:1.4; letter-spacing:.03em; color:var(--ink); }
+.hero-title em{ font-style:normal; color:var(--olive-deep); background:none; -webkit-text-fill-color:currentColor; }
+.hero-sub{ font-size:1.02rem; line-height:1.95; color:var(--ink); font-weight:500; margin-top:18px; }
+.hero-lede{ font-size:.94rem; line-height:1.95; margin-top:10px; }
+.hero-three{ margin-top:20px; gap:8px; }
+.hero-three span{ border-radius:999px; font-size:.8rem; padding:6px 14px; }
+.hero-formal{ font-size:.78rem; margin-top:18px; }
+.hero-cta{ margin-top:24px; }
+@media (max-width:760px){
+  .hero{ min-height:0; background-position:70% 30%; }
+  .hero::before{ background:color-mix(in srgb, var(--paper) 88%, transparent); }
+}
+
+/* ボタン：丸く、色は単色 */
+.btn{ border-radius:999px; padding:12px 24px; font-size:.94rem; }
+.btn-ghost{ background:var(--card); border-color:var(--line-strong); }
+
+/* カード：角丸をそろえ、影を消して線だけに */
+.tri, .fn, .gate, .step3, .benefit, .body-card, .panel-card, .pbl-card, .pc, .qs, .ask, .eco-card, .phase-card, .hm-also-card, .pager a, .pbl-cbl{
+  border-radius:var(--r-md); box-shadow:none; border-color:var(--line);
+}
+.step3-arrow{ font-size:1rem; color:var(--line-strong); }
+
 .ask:hover, .benefit:hover, .body-card:hover, .eco-card:hover, .flow-stage:hover, .gate:hover, .go-band:hover,
 .hm-also-card:hover, .pbl-card:hover, .pbl-card:focus-visible, .pbl-teaser:hover, .pc:hover, .phase-card:hover,
 .pu:hover, .qs:hover, .step3:hover, .tri:hover, .pager a:hover, .btn-primary:hover, .btn-ghost:hover,
@@ -2480,41 +2506,42 @@ body{ background:var(--paper); background-attachment:scroll; }
 nav.links a:last-child:hover{ transform:none !important; }
 .ask:hover, .benefit:hover, .body-card:hover, .eco-card:hover, .flow-stage:hover, .gate:hover,
 .hm-also-card:hover, .pbl-card:hover, .pc:hover, .phase-card:hover, .pu:hover, .qs:hover, .step3:hover, .tri:hover, .pager a:hover{
-  box-shadow:none !important; border-color:var(--line-strong);
+  border-color:var(--olive) !important; box-shadow:0 6px 20px -14px rgba(20,40,60,.35) !important;
 }
-.btn-primary:hover{ box-shadow:none; }
 
-/* 小見出し：大文字・広い字間をやめる */
-.eyebrow{ letter-spacing:.08em; text-transform:none; font-size:.8rem; }
-.eyebrow::before{ width:10px; height:10px; }
-.step3 .lbl, .tri .k, .wb .k, .body-card .k{ letter-spacing:.06em; text-transform:none; }
-
-/* 見出しのサイズを一段落ち着かせる */
-.section-head h2{ font-size:clamp(1.35rem,2.6vw,1.85rem); }
-.section-head{ margin-bottom:clamp(24px,3.4vw,38px); }
-
-/* ホーム：入口カードは番号の透かしとアイコンの色分けをやめ、簡素なリンク一覧に */
-.gate::after{ content:none !important; }
-.gate::before{ display:none; }
-.gate{ box-shadow:none; padding:20px 22px; gap:6px; }
-.gate .g-ic{ width:36px; height:36px; border-radius:6px; background:var(--paper-raise) !important; color:var(--olive-deep) !important; }
-.gate .g-ic .ico{ width:20px; height:20px; }
-.gate h3::after{ content:" →"; color:var(--olive-deep); font-family:var(--sans); font-weight:700; font-size:.9em; }
-
-/* ホームの3ステップ：色の差を弱める */
-.step3{ box-shadow:none; }
-.step3.s-problem{ background:var(--card); }
-.step3-arrow{ font-size:1rem; color:var(--line-strong); }
-
-/* 引用帯：グラデーションをやめる */
-.quote-band{ background:var(--sea-deep); }
-.quote-band h2{ font-size:clamp(1.5rem,3.2vw,2.3rem); }
-
-/* カード類の影をなくす */
-.tri, .fn, .gate, .pbl-card, .panel-card, .body-card, .benefit, .step3, .pager a{ box-shadow:none; }
-.loop{ box-shadow:none; }
-
+/* ホーム：入口カード */
+.gate{ padding:22px 22px; gap:8px; }
+.gate h3{ font-size:1.12rem; }
+.gate h3::after{ content:" →"; color:var(--olive-deep); font-family:var(--sans); font-weight:700; font-size:.85em; }
 @media print{ .gate h3::after{ content:none; } }
+
+.tri{ overflow:hidden; }
+.pbl-teaser{ border-radius:var(--r-lg); }
+.loop{ border-radius:var(--r-md); box-shadow:none; }
+.quote-band .orb{ display:none; }
+.quote-band h2{ font-weight:700; font-size:clamp(1.4rem,3vw,2.1rem); line-height:1.7; }
+
+.news-list > *{ border:0 !important; border-bottom:1px solid var(--line) !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; }
+
+/* 背景は単色に（縞が出ないように） */
+html, body{ background:var(--paper) !important; }
+
+/* 写真 */
+.hero .petals{ display:none !important; }
+.photo-band{ border-radius:var(--r-md); box-shadow:none; }
+.photo-band.slim img{ aspect-ratio:21/8; object-fit:cover; object-position:center 55%; }
+.photo-pair{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 clamp(20px,3vw,30px); }
+.photo-pair figure{ margin:0; position:relative; overflow:hidden; border-radius:var(--r-md); }
+.photo-pair img{ width:100%; height:100%; aspect-ratio:16/8; object-fit:cover; display:block; }
+.photo-pair figcaption{ position:absolute; left:0; right:0; bottom:0; padding:36px 18px 12px; background:linear-gradient(transparent, rgba(8,42,77,.8)); color:#eef5fa; font-size:.86rem; }
+.photo-pair .cap-note{ grid-column:1/-1; font-size:.72rem; color:var(--muted, #6b7785); margin:-4px 0 0; }
+.photo-pair.four{ grid-template-columns:repeat(4,1fr); gap:10px; }
+.photo-pair.four img{ aspect-ratio:4/3; }
+.photo-pair.four figcaption{ font-size:.78rem; padding:30px 12px 10px; }
+.hm-why-sec .photo-pair{ margin-top:clamp(18px,2.5vw,28px); }
+.hero{ border-bottom:0; }
+@media (max-width:900px){ .photo-pair.four{ grid-template-columns:1fr 1fr; } }
+@media (max-width:600px){ .photo-pair{ grid-template-columns:1fr; } .photo-band.slim img{ aspect-ratio:16/9; } }
 
 /* スクロールでヒーロー・見出し帯が薄くなる／沈む動きをとめる。舞い落ちる葉も消す */
 html:not(.no-js) .hero-grid{ opacity:1 !important; transform:none !important; will-change:auto; }
@@ -2574,3 +2601,4 @@ section{ padding:clamp(40px,5vw,72px) 0; }
 .pbl-cbl-steps li b{ display:block; color:var(--ink); font-size:.95rem; margin-bottom:2px; }
 .pbl-cbl-steps li b::before{ content:counter(cbl) ". "; color:var(--olive-deep); }
 @media (max-width:640px){ .pbl-cbl-steps{ grid-template-columns:1fr; } }
+

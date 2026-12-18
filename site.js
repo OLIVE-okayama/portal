@@ -919,3 +919,43 @@ var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     apply(c.getAttribute('data-cat'));
   });
 })();
+
+/* ---- V24. ヒーローの背景：点と線のネットワーク（装飾） ---- */
+(function(){
+  var hero = document.querySelector('.hero'); if(!hero || !hero.getContext && !document.createElement('canvas').getContext) return;
+  var cv = document.createElement('canvas'); cv.className = 'hero-net'; cv.setAttribute('aria-hidden','true');
+  hero.insertBefore(cv, hero.firstChild);
+  var ctx = cv.getContext('2d'), W = 0, H = 0, pts = [], raf = 0, on = true;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLS = ['127,163,62', '10,91,168', '15,138,115', '184,149,47', '63,147,201'];
+  function size(){
+    var r = hero.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d,0,0,d,0,0);
+    var n = Math.max(24, Math.min(70, Math.round(W * H / 16000)));
+    pts = [];
+    for(var i = 0; i < n; i++) pts.push({ x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22, r:1.2+Math.random()*1.8, c:COLS[i % COLS.length] });
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var i, j, a, b, dx, dy, d2, L = 150;
+    for(i = 0; i < pts.length; i++){
+      a = pts[i];
+      if(!still){ a.x += a.vx; a.y += a.vy; if(a.x < 0 || a.x > W) a.vx *= -1; if(a.y < 0 || a.y > H) a.vy *= -1; }
+      for(j = i+1; j < pts.length; j++){
+        b = pts[j]; dx = a.x-b.x; dy = a.y-b.y; d2 = dx*dx + dy*dy;
+        if(d2 < L*L){ ctx.strokeStyle = 'rgba(' + a.c + ',' + (0.22 * (1 - Math.sqrt(d2)/L)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+      }
+    }
+    for(i = 0; i < pts.length; i++){
+      a = pts[i];
+      ctx.fillStyle = 'rgba(' + a.c + ',.16)'; ctx.beginPath(); ctx.arc(a.x,a.y,a.r*3.2,0,6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(' + a.c + ',.75)'; ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,6.283); ctx.fill();
+    }
+    if(!still && on) raf = requestAnimationFrame(draw);
+  }
+  size(); draw();
+  var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(function(){ cancelAnimationFrame(raf); size(); draw(); }, 150); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ on = en[0].isIntersecting; cancelAnimationFrame(raf); if(on && !still) raf = requestAnimationFrame(draw); }).observe(hero);
+  }
+})();
