@@ -18,7 +18,7 @@
 <meta property="og:description" content="大学・高専、高校、自治体、企業、金融機関、メディア、学生。7つの立場ごとに、OLIVEでできること・得られることをまとめました。">
 <meta property="og:image" content="kodai-workshop.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=261220">
+<link rel="stylesheet" href="style.css?v=261227c">
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -170,6 +170,28 @@
     </div>
   </section>
 
+  <section id="member">
+    <div class="wrap">
+      <div class="mgate">
+          <span class="mgate-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <div class="mgate-text">
+            <p class="k">参画機関のみなさまへ</p>
+            <h3>参画機関限定ページ</h3>
+            <p>打合せの記録や共有資料を掲載しています。参画機関にお知らせしているパスワードでお入りください。</p>
+          </div>
+          <div class="mgate-act">
+            <button type="button" class="btn btn-primary mgate-start">パスワードを入力する</button>
+            <form class="mgate-form" hidden autocomplete="off">
+              <label class="sr-only" for="mgateInput">パスワード</label>
+              <input class="mgate-input" id="mgateInput" type="password" inputmode="latin" placeholder="パスワード" autocomplete="off" autocapitalize="characters" spellcheck="false">
+              <button type="submit" class="btn btn-primary">入る</button>
+            </form>
+            <p class="mgate-msg" role="alert" aria-live="polite"></p>
+          </div>
+        </div>
+    </div>
+  </section>
+
 </main>
 <div class="wrap"><div class="pager">
 <a href="members.html"><span class="dir">← 前のページ</span><span class="ttl">メンバー</span></a>
@@ -181,8 +203,9 @@
   <span class="f-note">本サイトはOLIVE構想資料（2026年11月版）に基づく準備版です。組織構成・数値・連携先は令和8年11月時点の想定・調整中の内容を含みます。</span>
 </footer>
 <button class="back-to-top" id="backToTop" aria-label="ページ上部へ戻る">↑</button>
-<script src="news.js"></script>
-<script src="site.js?v=261220"></script>
+<script src="news.js?v=261227c"></script>
+<script src="member.js?v=261227c"></script>
+<script src="site.js?v=261227c"></script>
 
 </body>
 </html>

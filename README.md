@@ -238,6 +238,7 @@ https://<ユーザー名>.github.io/<リポジトリ名>/convert.html
 | 取組と実践 | `initiatives.html` |
 | メンバー | `members.html` |
 | あなたにとってのOLIVE | `stakeholders.html` |
+| 高校向け 学びのメニュー（あなたにとって → 高校から） | `highschool.html` ／ メニューの中身は `highschool.html` 内の各カード |
 | 学びのフィールド（ページの文章） | `pbl.html` |
 | 学びのフィールド（事例・大学のデータ） | `pbl.js` ← 事例の追加はこちら |
 | お知らせ | `news.html` |
@@ -314,6 +315,7 @@ https://<ユーザー名>.github.io/<リポジトリ名>/convert.html
 index.html          トップページ
 about.html          OLIVEとは
 stakeholders.html   あなたにとってのOLIVE
+highschool.html     高校向け 学びのメニュー（あなたにとって → 高校）
 issue.html          岡山のいま
 members.html        メンバー
 initiatives.html    取組と実践
